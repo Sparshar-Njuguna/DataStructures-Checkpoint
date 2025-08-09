@@ -1,0 +1,112 @@
+Algorithm SumDistinctElements
+    Declare set1[4] = [3, 1, 7, 9]
+    Declare set2[5] = [2, 4, 1, 9, 3]
+    Declare sum, i, j, found
+
+    sum ← 0
+
+    // Step 1: Check elements of set1 not in set2
+    For i ← 0 to length(set1) - 1 do
+        found ← false
+        For j ← 0 to length(set2) - 1 do
+            If set1[i] = set2[j] then
+                found ← true
+            EndIf
+        EndFor
+        If found = false then
+            sum ← sum + set1[i]
+        EndIf
+    EndFor
+
+    // Step 2: Check elements of set2 not in set1
+    For i ← 0 to length(set2) - 1 do
+        found ← false
+        For j ← 0 to length(set1) - 1 do
+            If set2[i] = set1[j] then
+                found ← true
+            EndIf
+        EndFor
+        If found = false then
+            sum ← sum + set2[i]
+        EndIf
+    EndFor
+
+    Output "Sum of distinct elements: ", sum
+EndAlgorithm
+
+
+// --------------------------------------------------
+// Problem 2 — PROCEDURE VERSION
+// --------------------------------------------------
+
+Procedure dot_product(v1[ ], v2[ ], n, ps)
+    ps ← 0
+    For i ← 0 to n - 1 do
+        ps ← ps + (v1[i] * v2[i])
+    EndFor
+EndProcedure
+
+Algorithm OrthogonalVectors
+    Declare n, i, ps
+    Output "Enter size of vectors: "
+    Input n
+
+    Declare v1[n], v2[n]
+
+    Output "Enter elements of vector v1: "
+    For i ← 0 to n - 1 do
+        Input v1[i]
+    EndFor
+
+    Output "Enter elements of vector v2: "
+    For i ← 0 to n - 1 do
+        Input v2[i]
+    EndFor
+
+    Call dot_product(v1, v2, n, ps)
+
+    If ps = 0 then
+        Output "Vectors are orthogonal"
+    Else
+        Output "Vectors are not orthogonal"
+    EndIf
+EndAlgorithm
+
+
+// --------------------------------------------------
+// Problem 2 — FUNCTION VERSION
+// --------------------------------------------------
+
+Function dot_product(v1[ ], v2[ ], n)
+    Declare ps ← 0
+    For i ← 0 to n - 1 do
+        ps ← ps + (v1[i] * v2[i])
+    EndFor
+    Return ps
+EndFunction
+
+Algorithm OrthogonalVectors_Function
+    Declare n, i, ps
+    Output "Enter size of vectors: "
+    Input n
+
+    Declare v1[n], v2[n]
+
+    Output "Enter elements of vector v1: "
+    For i ← 0 to n - 1 do
+        Input v1[i]
+    EndFor
+
+    Output "Enter elements of vector v2: "
+    For i ← 0 to n - 1 do
+        Input v2[i]
+    EndFor
+
+    ps ← dot_product(v1, v2, n)
+
+    If ps = 0 then
+        Output "Vectors are orthogonal"
+    Else
+        Output "Vectors are not orthogonal"
+    EndIf
+EndAlgorithm
